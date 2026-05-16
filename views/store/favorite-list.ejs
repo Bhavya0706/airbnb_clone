@@ -1,0 +1,50 @@
+
+<%- include('../partials/head') %>
+ 
+  <body>
+    <%- include('../partials/nav') %>
+    <main class="container mx-auto bg-white shadow-lg rounded-lg p-8 mt-10 max-w-xl">
+
+      <h2 class="text-3xl text-red-500 font-bold text-center mb-6">
+      here are the favourite homes 
+      </h2>
+    
+    <div class="w-full max-w-screen-xl mx-auto">
+      <div class="grid grid-cols-3 gap-6 p-4">
+        <% bhavya_homes.forEach(home => { %>
+          <div class="bg-white border border-gray-200 rounded-lg shadow-sm">
+            <img class="rounded-t-lg w-full" src="/<%= home.photo %>" alt="Home image" />
+            <div class="p-5 text-center">
+              <h5 class="mb-2 text-xl font-bold text-gray-900"><%= home.housename %></h5>
+              <p class="text-gray-700">Price: <%= home.price %></p>
+              <p class="text-gray-700">Location: <%= home.location %></p>
+             
+              <!-- <a href="#" class="inline-flex items-center px-3 py-2 text-sm font-medium text-center text-white bg-blue-700 rounded-lg hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800">
+               Book Now</a> -->
+               <div style="display: flex; justify-content: center;">
+                <form action="/user/favourites/<%= home._id %>" method="post">
+                  <button type="submit" style="margin-left: 10px; border-radius: 8px;" class="inline-flex items-center px-3 py-2 text-sm font-medium text-center text-white bg-red-700 rounded-lg hover:bg-red-800 focus:ring-4 focus:outline-none focus:ring-red-300 dark:bg-red-600 dark:hover:bg-red-700 dark:focus:ring-red-800">
+                    Remove </button>
+                </form>
+             
+             
+              <a href="/user/home-list/<%= home._id %>" class="inline-flex items-center px-3 py-2 text-sm font-medium text-center text-white bg-blue-700 rounded-lg hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800" style="margin-left: 10px;">Details</a>
+               
+               </div>
+      
+ 
+
+              </div>
+
+          </div>
+        <% }) %>
+      </div>
+    </div>
+    
+    </div>
+    
+    </div>
+
+    </main>
+  </body>
+</html>
