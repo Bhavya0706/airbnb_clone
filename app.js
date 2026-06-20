@@ -3,7 +3,7 @@ const express = require('express');
 const parser = require('body-parser');
 const app = express();
 const multer = require('multer'); // it is help to handle multiple part of form because file comes in multipart 
-
+require("dotenv").config();
 
 const userrouter = require('./routes/userrouter');
 const {hostrouter} = require('./routes/hostrouter');
@@ -12,7 +12,7 @@ const authrouter = require('./routes/authrouter');
 
 const path = require('path');
 const rootdir = require('./utils/pathutils')
-const db_path = "mongodb+srv://bhavya:bh%40vy%40@bhavya.g1kwbuj.mongodb.net/file_uploads_and_download?appName=bhavya";
+const db_path = process.env.MONGO_URI;
 
 const session = require('express-session');
 const mongodbstore = require('connect-mongodb-session')(session);
