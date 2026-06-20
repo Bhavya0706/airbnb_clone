@@ -118,15 +118,8 @@ npm install
 Create a `.env` file in the root directory and add:
 
 ```env
-ATLASDB_URL=your_mongodb_connection_string
-SECRET=session_secret_key
-```
+MONGO_URI=your_mongodb_connection_string
 
-Example:
-
-```env
-ATLASDB_URL=mongodb://127.0.0.1:27017/airbnb
-SECRET=mysecretkey
 ```
 
 ---
@@ -139,11 +132,7 @@ Start the server:
 npm start
 ```
 
-or
 
-```bash
-node app.js
-```
 
 Server will run on:
 
